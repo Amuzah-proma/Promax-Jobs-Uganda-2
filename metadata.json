@@ -1,0 +1,6 @@
+{
+  "name": "PROMAX JOBS UGANDA",
+  "description": "Connect job seekers with legitimate, verified employers across Uganda. Browse jobs by category and district, apply for free with CV uploads, track applications, and manage hiring securely.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

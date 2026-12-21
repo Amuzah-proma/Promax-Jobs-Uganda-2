@@ -1,0 +1,303 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator UID allowlist managed strictly by existing admins or console.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Core platform user account and role record (private to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["seeker", "employer", "admin"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "isSuspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "isSuspended", "createdAt", "updatedAt"]
+    },
+    "SeekerProfile": {
+      "title": "SeekerProfile",
+      "description": "Private job seeker professional profile and CV metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "headline": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 80 },
+        "education": { "type": "string", "maxLength": 300 },
+        "experienceYears": { "type": "number" },
+        "skills": { "type": "array", "description": "Up to 20 skill tags" },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "cvFileName": { "type": "string", "maxLength": 180 },
+        "cvStorageUrl": { "type": "string", "maxLength": 600 },
+        "cvExternalLink": { "type": "string", "maxLength": 500 },
+        "availability": { "type": "string", "enum": ["immediate", "two_weeks", "one_month", "not_looking"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "headline", "phone", "location", "education", "experienceYears", "skills", "summary", "cvFileName", "cvStorageUrl", "cvExternalLink", "availability", "createdAt", "updatedAt"]
+    },
+    "Employer": {
+      "title": "Employer",
+      "description": "Employer organization details and admin verification workflow (contains contact PII, restricted to owner and admin).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "industry": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 240 },
+        "website": { "type": "string", "maxLength": 300 },
+        "businessRegNumber": { "type": "string", "maxLength": 80 },
+        "contactEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "companyName", "industry", "location", "address", "website", "businessRegNumber", "contactEmail", "contactPhone", "description", "verificationStatus", "rejectionReason", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Employment vacancy. Only approved vacancies are publicly visible; clearly marked demonstration records use isDemo=true.",
+      "type": "object",
+      "properties": {
+        "employerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "companyVerified": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "workMode": { "type": "string", "enum": ["On-site", "Remote", "Hybrid"] },
+        "employmentType": { "type": "string", "enum": ["Full-time", "Part-time", "Contract", "Internship"] },
+        "salaryMin": { "type": "number" },
+        "salaryMax": { "type": "number" },
+        "salaryCurrency": { "type": "string", "enum": ["UGX", "USD"] },
+        "showSalary": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 20, "maxLength": 5000 },
+        "requirements": { "type": "string", "maxLength": 3000 },
+        "responsibilities": { "type": "string", "maxLength": 3000 },
+        "deadline": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "closed", "removed"] },
+        "isFeatured": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "demoLabel": { "type": "string", "maxLength": 120 },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employerId", "companyName", "companyVerified", "title", "category", "location", "workMode", "employmentType", "salaryMin", "salaryMax", "salaryCurrency", "showSalary", "description", "requirements", "responsibilities", "deadline", "status", "isFeatured", "isDemo", "demoLabel", "rejectionReason", "createdAt", "updatedAt"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Private job application linking a seeker to a specific approved vacancy.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "seekerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "applicantEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "applicantPhone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "applicantLocation": { "type": "string", "maxLength": 80 },
+        "coverLetter": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "cvFileName": { "type": "string", "maxLength": 180 },
+        "cvStorageUrl": { "type": "string", "maxLength": 600 },
+        "cvExternalLink": { "type": "string", "maxLength": 500 },
+        "cvSummary": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "shortlisted", "interview", "rejected", "hired", "withdrawn"] },
+        "employerNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "jobTitle", "companyName", "seekerId", "employerId", "applicantName", "applicantEmail", "applicantPhone", "applicantLocation", "coverLetter", "cvFileName", "cvStorageUrl", "cvExternalLink", "cvSummary", "status", "employerNotes", "createdAt", "updatedAt"]
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "Bookmarked job reference saved by a job seeker.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "maxLength": 150 },
+        "companyName": { "type": "string", "maxLength": 150 },
+        "location": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 80 },
+        "employmentType": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobId", "jobTitle", "companyName", "location", "category", "employmentType", "isDemo", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification delivered to a specific user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "type": { "type": "string", "enum": ["application", "verification", "job_status", "system"] },
+        "linkPage": { "type": "string", "maxLength": 60 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "linkPage", "isRead", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Administrator-managed job category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "isActive": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "isActive", "order", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Future billing record (admin-managed; job seeker applications are strictly free).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planName": { "type": "string", "maxLength": 80 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["UGX", "USD"] },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed", "waived"] },
+        "reference": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planName", "amount", "currency", "status", "reference", "notes", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Employer posting subscription tier record (admin-managed).",
+      "type": "object",
+      "properties": {
+        "employerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planTier": { "type": "string", "enum": ["free_pilot", "standard", "enterprise"] },
+        "status": { "type": "string", "enum": ["active", "expired", "cancelled"] },
+        "maxActiveJobs": { "type": "number" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employerId", "planTier", "status", "maxActiveJobs", "expiresAt", "createdAt", "updatedAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Platform advertisement slot managed exclusively by administrators.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sponsorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "ctaLabel": { "type": "string", "maxLength": 40 },
+        "targetUrl": { "type": "string", "maxLength": 400 },
+        "placement": { "type": "string", "enum": ["home_banner", "browse_sidebar", "career_banner"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "sponsorName", "description", "ctaLabel", "targetUrl", "placement", "isActive", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Fraudulent or suspicious vacancy report submitted by a verified user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "maxLength": 150 },
+        "reason": { "type": "string", "enum": ["payment_request", "fake_company", "misleading_details", "expired_vacancy", "harassment", "other"] },
+        "details": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "investigating", "resolved", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "jobId", "jobTitle", "reason", "details", "status", "resolutionNote", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator UID allowlist."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Core user account and role record."
+    },
+    "/seekerProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/SeekerProfile" },
+      "description": "Private job seeker profile and CV metadata."
+    },
+    "/employers/{employerId}": {
+      "schema": { "$ref": "#/entities/Employer" },
+      "description": "Employer company profile and verification workflow."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/Job" },
+      "description": "Job vacancies (public read only when status == 'approved')."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Private job applications keyed as {jobId}_{seekerId}."
+    },
+    "/savedJobs/{savedId}": {
+      "schema": { "$ref": "#/entities/SavedJob" },
+      "description": "Bookmarked jobs keyed as {userId}_{jobId}."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped notifications."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable job categories managed by admins."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Billing records managed by admins."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Employer subscriptions managed by admins."
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Platform advertisements managed by admins."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Fraud and suspicious vacancy reports."
+    }
+  }
+}
