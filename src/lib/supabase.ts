@@ -2,6 +2,10 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 export const DEFAULT_SUPABASE_URL = 'https://kmtdcwdtefvznlklkpfi.supabase.co';
 
+// Public legacy anon key for this project. Safe for browser use when RLS is enabled.
+// Environment variables may override this value during builds.
+const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttdGRjd2R0ZWZ2em5sa2xrcGZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2OTYxMTMsImV4cCI6MjExMzI3MjExM30.grz4DVkrEv748dTPrTI_bqui-h420FzfuSEPtPReffQ';
+
 function stripQuotes(value: string): string {
   const trimmed = value.trim();
   if (
@@ -98,7 +102,7 @@ const rawEnvUrl = viteEnv.VITE_SUPABASE_URL || '';
 const rawEnvKey =
   viteEnv.VITE_SUPABASE_PUBLISHABLE_KEY ||
   viteEnv.VITE_SUPABASE_ANON_KEY ||
-  '';
+  DEFAULT_SUPABASE_ANON_KEY;
 
 const normalizedUrlResult = normalizeSupabaseUrl(rawEnvUrl);
 const rawAnonKey = normalizePublicKey(rawEnvKey);
