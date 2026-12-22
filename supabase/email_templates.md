@@ -61,14 +61,16 @@ Use these templates in **Supabase Dashboard → Authentication → Email Templat
 
 ## 3. Supabase Dashboard Checklist
 
+> **Production email warning:** This Supabase project was created after 3 June 2026. On the Free plan, Supabase's built-in email sender restricts delivery to authorized team addresses and is not suitable for public signups. Configure a custom SMTP provider (for example Resend, Brevo, Postmark, or SendGrid) before inviting the public. New Free projects also need custom SMTP or the Send Email hook to edit branded auth templates. See the current Supabase email guidance: https://supabase.com/docs/guides/auth/auth-smtp and https://supabase.com/docs/guides/auth/auth-email-templates.
+
 1. **Environment Variables (AI Studio Secrets)**
    - `VITE_SUPABASE_URL=https://kmtdcwdtefvznlklkpfi.supabase.co`
    - `VITE_SUPABASE_PUBLISHABLE_KEY=<your public publishable key>` (never use `service_role` or `sb_secret_`)
 
 2. **URL Configuration** (`Authentication → URL Configuration`)
-   - **Site URL**: `https://ais-pre-lvqbcpxcgv6a4h7unvv6od-21691846764.europe-west1.run.app` (or your production custom domain)
+   - **Site URL**: `https://promax-jobs-uganda-b2bc6.web.app` (or your production custom domain)
    - **Redirect URLs** (add all that you use):
-     - `https://ais-dev-lvqbcpxcgv6a4h7unvv6od-21691846764.europe-west1.run.app/**`
+     - `https://promax-jobs-uganda-b2bc6.web.app/**`
      - `https://ais-pre-lvqbcpxcgv6a4h7unvv6od-21691846764.europe-west1.run.app/**`
      - Your custom production domain with `/**`
 
